@@ -1,19 +1,18 @@
 # NotebookLM 資訊圖表風格一覽表
 
-風格範例視覺展示面板、提示詞資料庫與常用線上實用工具庫。完整鏡像收錄 NotebookLM 常用視覺風格、BananaX 300 款設計資料庫、丫亮笑長簡報助手、個人 IP 技能與 11 款實用線上工具，支援即時 Google Sheets 雲端連線、本地快取資料集與離線備用展示集。
+風格範例視覺展示面板、NotebookLM 擴充外掛庫、提示詞資料庫與常用線上實用工具庫。完整鏡像收錄 NotebookLM 常用視覺風格、NB 工具神器、BananaX 300 款設計資料庫、丫亮笑長簡報助手、個人 IP 技能與 11 款實用線上工具，支援即時 Google Sheets 雲端連線、本地快取資料集與離線備用展示集。
 
-## 🌟 五大多元核心分頁
+## 🌟 六大多元核心分頁
 
 1. **🎨 NotebookLM 風格**：收錄可愛風 (Kawaii)、黏土風 (Clay)、手繪筆記 (Sketch Note)、動漫風 (Anime)、社論風格 (Editorial)、教學 (Instructional)、便當盒排版 (Bento Grid)、積木 (Bricks)、科學 (Scientific) 與專業商務 (Professional)。支援雙欄原圖彈窗、黃金比例 4:6 卡片與深淺配色切換。
-2. **🍌 bananaX 提示詞庫**：整合收錄 300 款通用資訊圖表設計、商業提示詞庫與評估指標（收藏夾 favorites 直通）。支援全螢幕、新分頁開啟與即時更新。
-3. **💡 丫亮笑長簡報助手**：直通 `https://sa.52hal.cc/`，整合阿亮校長專屬 AI 簡報架構師、NotebookLM 演講投影片與視覺動線配置。支援全螢幕無縫嵌入操作。
-4. **🤖 個人IP技能**：直通 Google Gemini 專屬客製化 AI 技能（Custom Gem / Skill）。專為教育演講、簡報視覺美學、NotebookLM 動線拆解與角色 IP 生成所打造。
-5. **🛠️ 常用線上工具集**：精選 11 款高頻實用神器，支援即時關鍵字搜尋過濾：
-   - **Markdown、心智圖與圖卡**：Markmap 心智圖生成、Markdown轉Word檔、Markdown轉Slides (Markslides AI)、Markdown轉知識圖卡 (md2card)
-   - **PDF 萬能轉檔**：Smallpdf PDF 轉換器
-   - **AI 語音合成**：TTSMaker 繁中文字轉語音
-   - **YouTube 影音下載**：Yout.com 影音提取、TurboScribe YouTube MP4 下載器
-   - **AI 圖片去背與修復**：Remove.bg 雲端智能去背、Removal.ai 智慧消除背景、Clipdrop Cleanup 物件消除橡皮擦
+2. **⚡ NB工具 (NotebookLM 專屬擴充與神器)**：
+   - **Chrome 專屬擴充外掛**：NotebookLM 萬能工具箱、NotebookLM 網頁匯入器、Kortex (LLM對話同步/筆記本管理)、擴展管理器 (Extension Manager)
+   - **簡報去浮水印與編輯**：DeckCleaner (去除浮水印 EN)、SlideDeckCleaner (繁中去除浮水印 TW)、DeckEdit (線上簡報編輯)
+   - **心智圖與音訊**：Markmap 心智圖生成、Xmind AI 線上心智圖、免費 YouTube 到 MP3 下載器 (TurboScribe)
+3. **🍌 bananaX 提示詞庫**：整合收錄 300 款通用資訊圖表設計、商業提示詞庫與評估指標（收藏夾 favorites 直通）。支援全螢幕、新分頁開啟與即時更新。
+4. **💡 丫亮笑長簡報助手**：直通 `https://sa.52hal.cc/`，整合阿亮校長專屬 AI 簡報架構師、NotebookLM 演講投影片與視覺動線配置。支援全螢幕無縫嵌入操作。
+5. **🤖 個人IP技能**：直通 Google Gemini 專屬客製化 AI 技能（Custom Gem / Skill）。專為教育演講、簡報視覺美學、NotebookLM 動線拆解與角色 IP 生成所打造。
+6. **🛠️ 常用線上工具集**：精選 11 款高頻實用神器，支援即時關鍵字搜尋過濾（Markmap、Word轉檔、Markslides、md2card、Smallpdf、TTSMaker、Yout.com、TurboScribe MP4、Remove.bg、Removal.ai、Clipdrop Cleanup）。
 
 ## 🛡️ 安全存取防護
 

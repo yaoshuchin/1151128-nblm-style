@@ -100,7 +100,7 @@
     <!-- ================== 主應用程式區域 ================== -->
     <div id="main-app" class="flex-grow flex flex-col opacity-0 pointer-events-none transition-opacity duration-300">
         
-        <!-- Header Navigation (極簡大氣，配備五大多元分頁切換、深淺色切換，全圓角設計) -->
+        <!-- Header Navigation (極簡大氣，配備六大多元分頁切換、深淺色切換，全圓角設計) -->
         <header class="bg-white/95 dark:bg-slate-900/95 border-b border-slate-100 dark:border-slate-800 sticky top-0 z-40 shadow-sm backdrop-blur-sm transition-colors duration-300">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
                 
@@ -117,7 +117,7 @@
                             <h1 class="text-base sm:text-xl font-black text-slate-900 dark:text-white leading-tight">
                                 NotebookLM 資訊圖表風格一覽表
                             </h1>
-                            <p class="text-[11px] text-slate-400 dark:text-slate-500">風格範例視覺展示與常用線上工具庫</p>
+                            <p class="text-[11px] text-slate-400 dark:text-slate-500">風格範例視覺展示、NB工具與常用工具庫</p>
                         </div>
                     </div>
 
@@ -133,12 +133,18 @@
                     </div>
                 </div>
 
-                <!-- Tab Navigation (5 大核心分頁：NotebookLM 風格、bananaX、丫亮笑長簡報助手、個人IP技能、常用線上工具集) -->
+                <!-- Tab Navigation (6 大核心分頁：NotebookLM 風格、NB工具、bananaX、丫亮笑長簡報助手、個人IP技能、常用線上工具集) -->
                 <nav class="w-full md:w-auto overflow-x-auto no-scrollbar flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-inner gap-1">
                     <button onclick="switchTab('nblm')" id="tab-btn-nblm" 
                             class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm">
                         <i class="fa-solid fa-shapes text-indigo-500"></i>
                         <span>NotebookLM 風格</span>
+                    </button>
+                    <button onclick="switchTab('nbtools')" id="tab-btn-nbtools" 
+                            class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                        <i class="fa-solid fa-bolt text-amber-500"></i>
+                        <span>NB工具</span>
+                        <span class="text-[10px] bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 px-1.5 py-0.2 rounded-full font-extrabold hidden lg:inline-block">擴充神器</span>
                     </button>
                     <button onclick="switchTab('bananax')" id="tab-btn-bananax" 
                             class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -200,7 +206,342 @@
                 </div>
             </div>
 
-            <!-- ================= TAB 2: bananaX 提示詞庫與評估 ================= -->
+            <!-- ================= TAB 2: NB工具 (NotebookLM 專屬擴充與周邊神器) ================= -->
+            <div id="tab-content-nbtools" class="hidden flex flex-col space-y-6 transition-opacity duration-300">
+                
+                <!-- NB Tools Header & Search Bar -->
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">NotebookLM 專屬擴充外掛與周邊工具</h3>
+                                <span class="bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-amber-200 dark:border-amber-800/60">
+                                    NB 必備神器
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400 dark:text-slate-500">收錄萬能工具箱、網頁匯入器、Kortex對話同步、簡報去水印、心智圖與音訊轉換</p>
+                        </div>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="w-full md:w-72 relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        </div>
+                        <input type="text" id="nbtool-search" oninput="filterNbTools()" placeholder="搜尋 NB 擴充外掛、工具..." 
+                               class="w-full pl-9 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all">
+                        <button onclick="clearNbToolSearch()" id="clear-nbsearch-btn" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i class="fa-solid fa-circle-xmark text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NB Tools Categorized Container -->
+                <div id="nbtools-container" class="space-y-8">
+                    
+                    <!-- Category 1: Chrome 擴充外掛 -->
+                    <div class="nbtool-category space-y-3">
+                        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                            <span class="text-base">🧩</span>
+                            <h4 class="font-black text-sm sm:text-base text-slate-800 dark:text-slate-200">NotebookLM 專屬 Chrome 擴充外掛</h4>
+                            <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">（一鍵提升瀏覽器協同效能）</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            
+                            <!-- NotebookLM 萬能工具箱 -->
+                            <a href="https://chromewebstore.google.com/detail/notebooklm-%E8%90%AC%E8%83%BD%E5%B7%A5%E5%85%B7%E7%AE%B1/pnnmfocfjleojeflpcdmpkcbfchnkphk" target="_blank" rel="noopener noreferrer" 
+                               class="nbtool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-amber-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-toolbox"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-900/60">
+                                            Chrome 擴充
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-amber-500 transition-colors">
+                                        NotebookLM 萬能工具箱
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        提供記事管理、心智圖快速複製功能，並可自訂並保存專屬語音摘要提示詞。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-amber-500">
+                                    <span>Chrome 線上應用程式商店</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- NotebookLM 網頁匯入器 -->
+                            <a href="https://chromewebstore.google.com/detail/notebooklm-%E7%B6%B2%E9%A0%81%E5%8C%AF%E5%85%A5%E5%99%A8/ijdefdijdmghafocfmmdojfghnpelnfn" target="_blank" rel="noopener noreferrer" 
+                               class="nbtool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-indigo-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-file-import"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-900/60">
+                                            網頁 / YT 匯入
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-indigo-500 transition-colors">
+                                        NotebookLM 網頁匯入器
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        一鍵將網頁長文和 YouTube 影片直接匯入到 NotebookLM，輕鬆歸納與管理筆記本。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-indigo-500">
+                                    <span>Chrome 線上應用程式商店</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- Kortex -->
+                            <a href="https://chromewebstore.google.com/detail/kortex/hdapplggdhndkblofffknpmnnnnbncbn" target="_blank" rel="noopener noreferrer" 
+                               class="nbtool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-purple-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-comments"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-900/60">
+                                            LLM 對話同步
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-purple-500 transition-colors">
+                                        Kortex (對話同步與管理)
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        將各大 LLM 的對話匯入 NotebookLM，將 Notebook 討論匯出，並支援批次刪除筆記本。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-purple-500">
+                                    <span>Chrome 線上應用程式商店</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- Extension Manager -->
+                            <a href="https://chromewebstore.google.com/detail/extension-manager/gjldcdngmdknpinoemndlidpcabkggco/reviews?hl=zh-TW" target="_blank" rel="noopener noreferrer" 
+                               class="nbtool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-teal-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-sliders"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-900/60">
+                                            擴充管家
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-teal-500 transition-colors">
+                                        擴展管理器 (Extension Manager)
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        聰明管理你的 Chrome 擴充程式，依狀況分類分組，一鍵開關、瞬間安裝或移除。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-teal-500">
+                                    <span>Chrome 線上應用程式商店</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <!-- Category 2: 簡報去浮水印與線上編輯 -->
+                    <div class="nbtool-category space-y-3">
+                        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                            <span class="text-base">🪄</span>
+                            <h4 class="font-black text-sm sm:text-base text-slate-800 dark:text-slate-200">簡報去除浮水印與雲端即時編輯</h4>
+                            <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">（淨化投影片視覺成果）</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            
+                            <!-- DeckCleaner -->
+                            <a href="https://www.deckcleaner.xyz/en" target="_blank" rel="noopener noreferrer" 
+                               class="nbtool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-emerald-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/60">
+                                            去除浮水印 (EN)
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-emerald-500 transition-colors">
+                                        DeckCleaner 去除浮水印
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        智慧抹除簡報投影片畫面上的浮水印與邊框遮罩，輸出整潔高畫質無痕簡報。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-emerald-500">
+                                    <span>deckcleaner.xyz</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- SlideDeckCleaner -->
+                            <a href="https://www.slidedeckcleaner.com/tw" target="_blank" rel="noopener noreferrer" 
+                               class="nbtool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-cyan-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-broom"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-900/60">
+                                            繁中去除浮水印
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-cyan-500 transition-colors">
+                                        SlideDeckCleaner 去除浮水印
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        提供繁體中文友善介面，專為去除 PPT / PDF 簡報檔案浮水印打造，支援批次清洗。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-cyan-500">
+                                    <span>slidedeckcleaner.com</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- DeckEdit -->
+                            <a href="https://deckedit.com/" target="_blank" rel="noopener noreferrer" 
+                               class="nbtool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-sky-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-900/60">
+                                            線上編輯
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-sky-500 transition-colors">
+                                        DeckEdit 線上簡報編輯
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        強大雲端線上簡報編輯器，免裝微軟 Office，直接在瀏覽器即時編輯調整元素。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-sky-500">
+                                    <span>deckedit.com</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <!-- Category 3: 心智圖與音訊提取 -->
+                    <div class="nbtool-category space-y-3">
+                        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                            <span class="text-base">🗺️</span>
+                            <h4 class="font-black text-sm sm:text-base text-slate-800 dark:text-slate-200">心智圖線上製作與音訊提取轉換</h4>
+                            <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">（知識視覺化與語音分析素材）</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            
+                            <!-- Markmap -->
+                            <a href="https://markmap.js.org/" target="_blank" rel="noopener noreferrer" 
+                               class="nbtool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-emerald-600/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-600/10 text-emerald-600 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-sitemap"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/60">
+                                            Markdown 心智圖
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-emerald-600 transition-colors">
+                                        Markmap 心智圖生成
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        以 Markdown 語法即時生成互動式動態心智圖，支援匯出向量圖檔與本地離線檢視。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-emerald-600">
+                                    <span>markmap.js.org</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- Xmind AI -->
+                            <a href="https://xmind.com/ai" target="_blank" rel="noopener noreferrer" 
+                               class="nbtool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-orange-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-brain"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-900/60">
+                                            AI 腦力激盪
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-orange-500 transition-colors">
+                                        Xmind AI 線上心智圖
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        AI 賦能心智圖工具，即時思維擴展、協同共編與智慧排版，大幅提升策劃效率。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-orange-500">
+                                    <span>xmind.com/ai</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- TurboScribe YouTube to MP3 -->
+                            <a href="https://turboscribe.ai/zh-TW/downloader/youtube/mp3/free" target="_blank" rel="noopener noreferrer" 
+                               class="nbtool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-rose-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-music"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">
+                                            免費 MP3 下載
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-rose-500 transition-colors">
+                                        免費 YouTube 到 MP3 下載器
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        免費將 YouTube 影片快速提取下載為高保真 MP3 音訊檔，最適合作為 NotebookLM 語音分析音源。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-rose-500">
+                                    <span>turboscribe.ai</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- No Results State -->
+                <div id="no-nbtools-result" class="hidden text-center py-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h5 class="font-bold text-sm text-slate-700 dark:text-slate-300">查無符合關鍵字的 NB 工具</h5>
+                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">請嘗試輸入「Chrome」、「浮水印」、「心智圖」或「MP3」等關鍵字。</p>
+                </div>
+
+            </div>
+
+            <!-- ================= TAB 3: bananaX 提示詞庫與評估 ================= -->
             <div id="tab-content-bananax" class="hidden flex flex-col space-y-3 transition-opacity duration-300">
                 <!-- BananaX Control / Toolbar -->
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:px-5 shadow-sm">
@@ -257,7 +598,7 @@
                 </div>
             </div>
 
-            <!-- ================= TAB 3: 丫亮笑長的簡報助手 ================= -->
+            <!-- ================= TAB 4: 丫亮笑長的簡報助手 ================= -->
             <div id="tab-content-aliang" class="hidden flex flex-col space-y-3 transition-opacity duration-300">
                 <!-- Aliang Control / Toolbar -->
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:px-5 shadow-sm">
@@ -314,7 +655,7 @@
                 </div>
             </div>
 
-            <!-- ================= TAB 4: 個人IP技能 (Google Gemini 專屬 Agent) ================= -->
+            <!-- ================= TAB 5: 個人IP技能 (Google Gemini 專屬 Agent) ================= -->
             <div id="tab-content-ip" class="hidden flex flex-col space-y-5 transition-opacity duration-300">
                 
                 <!-- Hero Header Card -->
@@ -407,7 +748,7 @@
 
             </div>
 
-            <!-- ================= TAB 5: 常用線上工具集 ================= -->
+            <!-- ================= TAB 6: 常用線上工具集 ================= -->
             <div id="tab-content-tools" class="hidden flex flex-col space-y-6 transition-opacity duration-300">
                 
                 <!-- Tools Header & Search Bar -->
@@ -787,6 +1128,8 @@
                 <div class="flex flex-wrap items-center justify-center gap-2.5">
                     <span class="font-bold text-slate-500 dark:text-slate-400">NotebookLM Style Board</span>
                     <span class="text-slate-300 dark:text-slate-700">|</span>
+                    <span>NB工具</span>
+                    <span class="text-slate-300 dark:text-slate-700">|</span>
                     <span>BananaX 300 Designs</span>
                     <span class="text-slate-300 dark:text-slate-700">|</span>
                     <span>丫亮笑長簡報助手</span>
@@ -980,7 +1323,7 @@
             const urlParams = new URLSearchParams(window.location.search);
             const tabParam = urlParams.get('tab') || window.location.hash.replace('#', '') || 'nblm';
             
-            if (['nblm', 'bananax', 'aliang', 'ip', 'tools'].includes(tabParam)) {
+            if (['nblm', 'nbtools', 'bananax', 'aliang', 'ip', 'tools'].includes(tabParam)) {
                 switchTab(tabParam);
             } else {
                 switchTab('nblm');
@@ -1019,10 +1362,10 @@
             }
         }
 
-        // ================== 五大分頁切換系統 (Tabs) ==================
+        // ================== 六大分頁切換系統 (Tabs) ==================
         function switchTab(tabId) {
             activeTab = tabId;
-            const tabs = ['nblm', 'bananax', 'aliang', 'ip', 'tools'];
+            const tabs = ['nblm', 'nbtools', 'bananax', 'aliang', 'ip', 'tools'];
 
             // Update tab button styles
             tabs.forEach(t => {
@@ -1032,6 +1375,7 @@
 
                 if (t === tabId) {
                     let activeColor = "text-indigo-600 dark:text-indigo-400";
+                    if (t === 'nbtools') activeColor = "text-amber-600 dark:text-amber-400";
                     if (t === 'bananax') activeColor = "text-amber-600 dark:text-amber-400";
                     if (t === 'aliang') activeColor = "text-emerald-600 dark:text-emerald-400";
                     if (t === 'ip') activeColor = "text-purple-600 dark:text-purple-400";
@@ -1106,8 +1450,7 @@
         function filterTools() {
             const query = document.getElementById('tool-search').value.toLowerCase().trim();
             const clearBtn = document.getElementById('clear-search-btn');
-            const cards = document.querySelectorAll('.tool-card');
-            const categories = document.querySelectorAll('.tool-category');
+            const categories = document.querySelectorAll('#tools-container .tool-category');
             const noResult = document.getElementById('no-tools-result');
 
             if (query.length > 0) {
@@ -1150,6 +1493,56 @@
             const input = document.getElementById('tool-search');
             input.value = '';
             filterTools();
+            input.focus();
+        }
+
+        // ================== NB 工具搜尋過濾邏輯 ==================
+        function filterNbTools() {
+            const query = document.getElementById('nbtool-search').value.toLowerCase().trim();
+            const clearBtn = document.getElementById('clear-nbsearch-btn');
+            const categories = document.querySelectorAll('#nbtools-container .nbtool-category');
+            const noResult = document.getElementById('no-nbtools-result');
+
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            let totalVisible = 0;
+
+            categories.forEach(cat => {
+                let catVisibleCount = 0;
+                const catCards = cat.querySelectorAll('.nbtool-card');
+                catCards.forEach(card => {
+                    const text = card.innerText.toLowerCase();
+                    if (!query || text.includes(query)) {
+                        card.style.display = 'flex';
+                        catVisibleCount++;
+                        totalVisible++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (catVisibleCount > 0) {
+                    cat.style.display = 'block';
+                } else {
+                    cat.style.display = 'none';
+                }
+            });
+
+            if (totalVisible === 0) {
+                noResult.classList.remove('hidden');
+            } else {
+                noResult.classList.add('hidden');
+            }
+        }
+
+        function clearNbToolSearch() {
+            const input = document.getElementById('nbtool-search');
+            input.value = '';
+            filterNbTools();
             input.focus();
         }
 
