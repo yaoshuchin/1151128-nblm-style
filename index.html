@@ -100,7 +100,7 @@
     <!-- ================== 主應用程式區域 ================== -->
     <div id="main-app" class="flex-grow flex flex-col opacity-0 pointer-events-none transition-opacity duration-300">
         
-        <!-- Header Navigation (極簡大氣，配備四大多元分頁切換、深淺色切換，全圓角設計) -->
+        <!-- Header Navigation (極簡大氣，配備五大多元分頁切換、深淺色切換，全圓角設計) -->
         <header class="bg-white/95 dark:bg-slate-900/95 border-b border-slate-100 dark:border-slate-800 sticky top-0 z-40 shadow-sm backdrop-blur-sm transition-colors duration-300">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
                 
@@ -117,7 +117,7 @@
                             <h1 class="text-base sm:text-xl font-black text-slate-900 dark:text-white leading-tight">
                                 NotebookLM 資訊圖表風格一覽表
                             </h1>
-                            <p class="text-[11px] text-slate-400 dark:text-slate-500">風格範例視覺展示與提示詞資料庫</p>
+                            <p class="text-[11px] text-slate-400 dark:text-slate-500">風格範例視覺展示與常用線上工具庫</p>
                         </div>
                     </div>
 
@@ -133,7 +133,7 @@
                     </div>
                 </div>
 
-                <!-- Tab Navigation (4 大核心分頁：NotebookLM 風格、bananaX、丫亮笑長簡報助手、個人IP技能) -->
+                <!-- Tab Navigation (5 大核心分頁：NotebookLM 風格、bananaX、丫亮笑長簡報助手、個人IP技能、常用線上工具集) -->
                 <nav class="w-full md:w-auto overflow-x-auto no-scrollbar flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-inner gap-1">
                     <button onclick="switchTab('nblm')" id="tab-btn-nblm" 
                             class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm">
@@ -155,6 +155,12 @@
                             class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
                         <i class="fa-solid fa-wand-magic-sparkles text-purple-500"></i>
                         <span>個人IP技能</span>
+                    </button>
+                    <button onclick="switchTab('tools')" id="tab-btn-tools" 
+                            class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                        <i class="fa-solid fa-toolbox text-blue-500"></i>
+                        <span>常用線上工具集</span>
+                        <span class="text-[10px] bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 px-1.5 py-0.2 rounded-full font-extrabold hidden lg:inline-block">11款</span>
                     </button>
                 </nav>
                 
@@ -233,7 +239,6 @@
 
                 <!-- Iframe Container -->
                 <div id="bananax-wrapper" class="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md">
-                    <!-- Iframe Loading Overlay -->
                     <div id="bananax-loader" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-50/95 dark:bg-slate-950/95 transition-opacity duration-300">
                         <div class="relative w-12 h-12">
                             <div class="absolute inset-0 rounded-full border-4 border-slate-200 dark:border-slate-800 border-t-amber-500 animate-spin"></div>
@@ -291,7 +296,6 @@
 
                 <!-- Iframe Container -->
                 <div id="aliang-wrapper" class="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md">
-                    <!-- Iframe Loading Overlay -->
                     <div id="aliang-loader" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-50/95 dark:bg-slate-950/95 transition-opacity duration-300">
                         <div class="relative w-12 h-12">
                             <div class="absolute inset-0 rounded-full border-4 border-slate-200 dark:border-slate-800 border-t-emerald-500 animate-spin"></div>
@@ -403,6 +407,378 @@
 
             </div>
 
+            <!-- ================= TAB 5: 常用線上工具集 ================= -->
+            <div id="tab-content-tools" class="hidden flex flex-col space-y-6 transition-opacity duration-300">
+                
+                <!-- Tools Header & Search Bar -->
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-toolbox"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">常用線上實用工具集</h3>
+                                <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-800/60">
+                                    精選 11 款神器
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400 dark:text-slate-500">涵蓋心智圖、Markdown轉檔、簡報圖卡、語音合成、YouTube下載與 AI 去背</p>
+                        </div>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="w-full md:w-72 relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        </div>
+                        <input type="text" id="tool-search" oninput="filterTools()" placeholder="搜尋工具名稱、功能關鍵字..." 
+                               class="w-full pl-9 pr-8 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+                        <button onclick="clearToolSearch()" id="clear-search-btn" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i class="fa-solid fa-circle-xmark text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tools Grid Categorized Section -->
+                <div id="tools-container" class="space-y-8">
+                    
+                    <!-- Category 1: Markdown, 心智圖與知識圖卡 -->
+                    <div class="tool-category space-y-3">
+                        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                            <span class="text-base">🧠</span>
+                            <h4 class="font-black text-sm sm:text-base text-slate-800 dark:text-slate-200">Markdown 轉換、心智圖與知識圖卡</h4>
+                            <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">（結構化筆記轉化利器）</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            
+                            <!-- Markmap -->
+                            <a href="https://markmap.js.org/" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-emerald-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-sitemap"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/60">
+                                            心智圖
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-emerald-500 transition-colors">
+                                        Markmap 心智圖生成
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        將階層式 Markdown 筆記一鍵轉為高互動性、可自由縮放與折疊的動態向量心智圖。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-emerald-500">
+                                    <span>markmap.js.org</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- Markdown to Docx -->
+                            <a href="https://mconverter.eu/convert/markdown/docx" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-blue-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-file-word"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-900/60">
+                                            MD轉Word
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-blue-500 transition-colors">
+                                        Markdown 轉 Word 檔
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        線上快速將 Markdown (.md) 文件轉換為 Microsoft Word (.docx) 格式，排版完整保留。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-blue-500">
+                                    <span>mconverter.eu</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- Markslides -->
+                            <a href="https://www.markslides.ai/" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-amber-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-person-chalkboard"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-900/60">
+                                            AI 簡報
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-amber-500 transition-colors">
+                                        Markdown 轉 Slides
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        以 Markdown 為基礎的 AI 投影片生成引擎，快速將研習文字結構轉換為專業展示簡報。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-amber-500">
+                                    <span>markslides.ai</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- md2card -->
+                            <a href="https://md2card.com/zh" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-rose-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-layer-group"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">
+                                            知識圖卡
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-rose-500 transition-colors">
+                                        Markdown 轉知識圖卡
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        一秒將 Markdown、短文金句轉為美觀精緻的社群小圖卡與長圖，適合教學重點分享。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-rose-500">
+                                    <span>md2card.com</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <!-- Category 2: PDF 轉換與文件處理 -->
+                    <div class="tool-category space-y-3">
+                        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                            <span class="text-base">📄</span>
+                            <h4 class="font-black text-sm sm:text-base text-slate-800 dark:text-slate-200">PDF 轉換與多功能文件工坊</h4>
+                            <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">（萬能格式互轉工具）</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            
+                            <!-- Smallpdf -->
+                            <a href="https://smallpdf.com/zh-TW/pdf-converter" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-red-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-file-pdf"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60">
+                                            PDF 轉換
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-red-500 transition-colors">
+                                        Smallpdf PDF 轉換器
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        全球知名線上 PDF 工具，支援 Word、Excel、PPT、JPG 與 PDF 雙向轉換、合併與壓縮。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-red-500">
+                                    <span>smallpdf.com</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- TTSMaker -->
+                            <a href="https://ttsmaker.com/" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-violet-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-volume-high"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-900/60">
+                                            AI 語音合成
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-violet-500 transition-colors">
+                                        TTSMaker 文字轉語音
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        免費商用級文字轉語音工具，提供自然繁體中文等多國擬真人聲配音與音訊 MP3 下載。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-violet-500">
+                                    <span>ttsmaker.com</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <!-- Category 3: YouTube 影音下載工具 -->
+                    <div class="tool-category space-y-3">
+                        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                            <span class="text-base">📥</span>
+                            <h4 class="font-black text-sm sm:text-base text-slate-800 dark:text-slate-200">YouTube 影音與音訊下載工具</h4>
+                            <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">（教學素材快剪與音訊提取）</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            
+                            <!-- Yout.com -->
+                            <a href="https://yout.com/" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-red-600/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-red-600/10 text-red-600 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-brands fa-youtube"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60">
+                                            快捷下載
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-red-600 transition-colors">
+                                        Yout.com 影音提取
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        超便利下載工具，可直接線上下載 YouTube 的 MP3 音訊與 MP4 視訊片段。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-red-600">
+                                    <span>yout.com</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- TurboScribe Downloader -->
+                            <a href="https://turboscribe.ai/zh-TW/downloader/youtube/mp4" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-sky-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-download"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-900/60">
+                                            高清 MP4
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-sky-500 transition-colors">
+                                        TurboScribe YouTube MP4 下載
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        快速將 YouTube 影片轉換並下載為高清 MP4 檔案，無廣告干擾，適合備課存檔。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-sky-500">
+                                    <span>turboscribe.ai</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <!-- Category 4: AI 智慧雲端去背與影像修復 -->
+                    <div class="tool-category space-y-3">
+                        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                            <span class="text-base">✂️</span>
+                            <h4 class="font-black text-sm sm:text-base text-slate-800 dark:text-slate-200">AI 智慧雲端去背與影像橡皮擦</h4>
+                            <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">（一秒消除背景與畫面雜物）</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            
+                            <!-- Remove.bg -->
+                            <a href="https://www.remove.bg/zh" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-cyan-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-scissors"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-900/60">
+                                            智慧去背
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-cyan-500 transition-colors">
+                                        Remove.bg 雲端自動去背
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        業界老牌經典 AI 影像去背神器，5 秒內全自動移除人像與物體背景，輸出透明圖檔。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-cyan-500">
+                                    <span>remove.bg</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- Removal.ai -->
+                            <a href="https://removal.ai/" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-indigo-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-wand-magic"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-900/60">
+                                            高精細去背
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-indigo-500 transition-colors">
+                                        Removal.ai 智慧消除背景
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        採用進階機器學習算法，細緻捕捉毛髮、羽毛等複雜邊緣細節，支援大尺寸影像。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-indigo-500">
+                                    <span>removal.ai</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                            <!-- Clipdrop Cleanup -->
+                            <a href="https://clipdrop.co/cleanup" target="_blank" rel="noopener noreferrer" 
+                               class="tool-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-teal-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-500 flex items-center justify-center text-lg font-bold group-hover:scale-110 transition-transform">
+                                            <i class="fa-solid fa-eraser"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-900/60">
+                                            AI 橡皮擦
+                                        </span>
+                                    </div>
+                                    <h5 class="font-black text-slate-900 dark:text-white text-sm mb-1.5 group-hover:text-teal-500 transition-colors">
+                                        Clipdrop Cleanup 物件消除
+                                    </h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                        Stability AI 影像修復工具，塗抹相片即可神奇抹除多餘路人、雜物、瑕疵與文字浮水印。
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-bold text-slate-400 group-hover:text-teal-500">
+                                    <span>clipdrop.co</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- No Results State -->
+                <div id="no-tools-result" class="hidden text-center py-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h5 class="font-bold text-sm text-slate-700 dark:text-slate-300">查無符合關鍵字的工具</h5>
+                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">請嘗試輸入「Markdown」、「Word」、「去背」或「PDF」等字詞。</p>
+                </div>
+
+            </div>
+
         </main>
 
         <!-- Footer -->
@@ -416,6 +792,8 @@
                     <span>丫亮笑長簡報助手</span>
                     <span class="text-slate-300 dark:text-slate-700">|</span>
                     <span>個人IP技能</span>
+                    <span class="text-slate-300 dark:text-slate-700">|</span>
+                    <span>常用線上工具集</span>
                 </div>
                 <div class="font-medium text-slate-500 dark:text-slate-400">
                     &copy; 2026 茶米老師教室 · 阿亮校長數位工坊
@@ -602,7 +980,7 @@
             const urlParams = new URLSearchParams(window.location.search);
             const tabParam = urlParams.get('tab') || window.location.hash.replace('#', '') || 'nblm';
             
-            if (['nblm', 'bananax', 'aliang', 'ip'].includes(tabParam)) {
+            if (['nblm', 'bananax', 'aliang', 'ip', 'tools'].includes(tabParam)) {
                 switchTab(tabParam);
             } else {
                 switchTab('nblm');
@@ -641,10 +1019,10 @@
             }
         }
 
-        // ================== 四大分頁切換系統 (Tabs) ==================
+        // ================== 五大分頁切換系統 (Tabs) ==================
         function switchTab(tabId) {
             activeTab = tabId;
-            const tabs = ['nblm', 'bananax', 'aliang', 'ip'];
+            const tabs = ['nblm', 'bananax', 'aliang', 'ip', 'tools'];
 
             // Update tab button styles
             tabs.forEach(t => {
@@ -657,6 +1035,7 @@
                     if (t === 'bananax') activeColor = "text-amber-600 dark:text-amber-400";
                     if (t === 'aliang') activeColor = "text-emerald-600 dark:text-emerald-400";
                     if (t === 'ip') activeColor = "text-purple-600 dark:text-purple-400";
+                    if (t === 'tools') activeColor = "text-blue-600 dark:text-blue-400";
 
                     btn.className = `whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-white dark:bg-slate-700 ${activeColor} shadow-sm`;
                     content.classList.remove('hidden');
@@ -721,6 +1100,57 @@
                 btn.innerHTML = `<i class="fa-solid fa-expand text-xs"></i><span class="hidden sm:inline">全螢幕</span>`;
                 iframe.classList.replace('h-full', 'h-[76vh]');
             }
+        }
+
+        // ================== 工具集搜尋過濾邏輯 ==================
+        function filterTools() {
+            const query = document.getElementById('tool-search').value.toLowerCase().trim();
+            const clearBtn = document.getElementById('clear-search-btn');
+            const cards = document.querySelectorAll('.tool-card');
+            const categories = document.querySelectorAll('.tool-category');
+            const noResult = document.getElementById('no-tools-result');
+
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            let totalVisible = 0;
+
+            categories.forEach(cat => {
+                let catVisibleCount = 0;
+                const catCards = cat.querySelectorAll('.tool-card');
+                catCards.forEach(card => {
+                    const text = card.innerText.toLowerCase();
+                    if (!query || text.includes(query)) {
+                        card.style.display = 'flex';
+                        catVisibleCount++;
+                        totalVisible++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (catVisibleCount > 0) {
+                    cat.style.display = 'block';
+                } else {
+                    cat.style.display = 'none';
+                }
+            });
+
+            if (totalVisible === 0) {
+                noResult.classList.remove('hidden');
+            } else {
+                noResult.classList.add('hidden');
+            }
+        }
+
+        function clearToolSearch() {
+            const input = document.getElementById('tool-search');
+            input.value = '';
+            filterTools();
+            input.focus();
         }
 
         // Window load initialization
