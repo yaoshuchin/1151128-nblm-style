@@ -40,6 +40,16 @@
         .animate-shake {
             animation: shake 0.4s ease-in-out;
         }
+        .bananax-fullscreen {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 45 !important;
+            height: 100vh !important;
+            max-height: 100vh !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
@@ -82,9 +92,11 @@
     <!-- ================== 主應用程式區域 ================== -->
     <div id="main-app" class="flex-grow flex flex-col opacity-0 pointer-events-none transition-opacity duration-300">
         
-        <!-- Header Navigation (極簡大氣，配備深淺色切換，全圓角設計) -->
+        <!-- Header Navigation (極簡大氣，配備分頁切換、深淺色切換，全圓角設計) -->
         <header class="bg-white/95 dark:bg-slate-900/95 border-b border-slate-100 dark:border-slate-800 sticky top-0 z-40 shadow-sm backdrop-blur-sm transition-colors duration-300">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+                
+                <!-- Logo & Title -->
                 <div class="flex items-center gap-3">
                     <div class="bg-gradient-to-tr from-indigo-500 to-indigo-600 text-white p-2.5 rounded-xl shadow-md">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -93,12 +105,27 @@
                         </svg>
                     </div>
                     <div>
-                        <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                        <h1 class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white">
                             NotebookLM 資訊圖表風格一覽表
                         </h1>
-                        <p class="text-xs text-slate-400 dark:text-slate-500">風格範例視覺展示面板</p>
+                        <p class="text-xs text-slate-400 dark:text-slate-500">風格範例視覺展示與提示詞資料庫</p>
                     </div>
                 </div>
+
+                <!-- Tab Navigation (NotebookLM 風格 VS bananaX) -->
+                <nav class="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-inner">
+                    <button onclick="switchTab('nblm')" id="tab-btn-nblm" 
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                        <i class="fa-solid fa-shapes"></i>
+                        <span>NotebookLM 風格</span>
+                    </button>
+                    <button onclick="switchTab('bananax')" id="tab-btn-bananax" 
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                        <span class="text-sm">🍌</span>
+                        <span>bananaX</span>
+                        <span class="text-[10px] bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 px-1.5 py-0.5 rounded-full font-extrabold hidden sm:inline-block">300選</span>
+                    </button>
+                </nav>
                 
                 <!-- Controls: Lock, Theme Toggle & Status -->
                 <div class="flex items-center gap-2.5 sm:gap-3">
@@ -118,27 +145,91 @@
         </header>
 
         <!-- Main Content Area -->
-        <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+        <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
             
-            <!-- Loading Indicator -->
-            <div id="loader" class="flex flex-col items-center justify-center py-32">
-                <div class="relative w-14 h-14">
-                    <div class="absolute inset-0 rounded-full border-4 border-slate-100 dark:border-slate-800 border-t-indigo-500 animate-spin"></div>
+            <!-- ================= TAB 1: NotebookLM 核心風格一覽 ================= -->
+            <div id="tab-content-nblm" class="transition-opacity duration-300">
+                <!-- Loading Indicator -->
+                <div id="loader" class="flex flex-col items-center justify-center py-32">
+                    <div class="relative w-14 h-14">
+                        <div class="absolute inset-0 rounded-full border-4 border-slate-100 dark:border-slate-800 border-t-indigo-500 animate-spin"></div>
+                    </div>
+                    <h3 class="mt-4 font-bold text-slate-700 dark:text-slate-300">正在獲取風格資訊...</h3>
                 </div>
-                <h3 class="mt-4 font-bold text-slate-700 dark:text-slate-300">正在獲取風格資訊...</h3>
+
+                <!-- Pure Showcase Cards Container -->
+                <div id="styles-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Cards will be dynamically inserted here -->
+                </div>
             </div>
 
-            <!-- Pure Showcase Cards Container -->
-            <div id="styles-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                <!-- Cards will be dynamically inserted here -->
+            <!-- ================= TAB 2: bananaX 提示詞庫與評估 ================= -->
+            <div id="tab-content-bananax" class="hidden flex flex-col space-y-3 transition-opacity duration-300">
+                <!-- BananaX Control / Toolbar -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:px-5 shadow-sm">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-500 flex items-center justify-center font-bold text-lg">
+                            🍌
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">bananaX 資訊圖表評估與提示詞庫</h3>
+                                <span class="bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-800/60">
+                                    ⭐ 收藏夾 (favorites)
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 dark:text-slate-500">完整收錄 300 款通用資訊圖表設計、商業提示詞庫與評估指標</p>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="reloadBananaXFrame()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors flex items-center gap-1.5" title="重新載入畫面">
+                            <i class="fa-solid fa-rotate-right text-xs"></i>
+                            <span class="hidden sm:inline">重新整理</span>
+                        </button>
+                        <button onclick="toggleBananaXFullscreen()" id="bananax-fs-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors flex items-center gap-1.5" title="全螢幕檢視">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                            <span class="hidden sm:inline">全螢幕</span>
+                        </button>
+                        <a href="https://furoku.github.io/bananaX/projects/infographic-evaluation/zh/?tab=favorites" target="_blank" rel="noopener noreferrer" 
+                           class="px-3.5 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5" title="在新分頁開啟原始網站">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            <span>在新分頁開啟</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Iframe Container -->
+                <div id="bananax-wrapper" class="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md">
+                    <!-- Iframe Loading Overlay -->
+                    <div id="bananax-loader" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-50/95 dark:bg-slate-950/95 transition-opacity duration-300">
+                        <div class="relative w-12 h-12">
+                            <div class="absolute inset-0 rounded-full border-4 border-slate-200 dark:border-slate-800 border-t-amber-500 animate-spin"></div>
+                        </div>
+                        <h4 class="mt-3 font-bold text-xs sm:text-sm text-slate-700 dark:text-slate-300">正在連線載入 bananaX 提示詞庫...</h4>
+                        <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">https://furoku.github.io/bananaX/projects/infographic-evaluation/zh/?tab=favorites</p>
+                    </div>
+
+                    <iframe id="bananax-frame" 
+                            src="" 
+                            onload="onBananaXLoaded()"
+                            class="w-full h-[76vh] min-h-[680px] border-0 transition-opacity duration-300" 
+                            allow="clipboard-write; clipboard-read"
+                            loading="lazy">
+                    </iframe>
+                </div>
             </div>
+
         </main>
 
         <!-- Footer -->
-        <footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 py-6 transition-colors duration-300">
+        <footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 py-6 transition-colors duration-300 mt-auto">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center text-xs text-slate-400 dark:text-slate-500">
-                <div>
+                <div class="flex items-center gap-3">
                     <span class="font-bold text-slate-500 dark:text-slate-400">NotebookLM Style Board</span>
+                    <span class="text-slate-300 dark:text-slate-700">|</span>
+                    <span>BananaX 300 Designs</span>
                 </div>
                 <div class="font-medium text-slate-500 dark:text-slate-400">
                     &copy; 2026 茶米老師教室
@@ -206,6 +297,12 @@
 
         // Google Sheet CSV URL
         const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTvcTvEbZ6AvmjbGebNK1OJU9n_o86CNJSOkp9vZvPwuaVCFLTnY4l4ormC3TSfiI69Tf_bkE7VcSzB/pub?gid=88116063&single=true&output=csv';
+
+        // BananaX Target URL
+        const BANANAX_URL = "https://furoku.github.io/bananaX/projects/infographic-evaluation/zh/?tab=favorites";
+
+        // Current Active Tab
+        let activeTab = 'nblm';
 
         // Online/Offline Fallback data (10 Premium Preloaded styles)
         const BACKUP_STYLES = [
@@ -315,6 +412,17 @@
             }, 300);
             app.classList.remove('opacity-0', 'pointer-events-none');
             app.classList.add('opacity-100');
+
+            // 檢查 URL 分頁參數 (?tab=bananax 或 #bananax)
+            const urlParams = new URLSearchParams(window.location.search);
+            const tabParam = urlParams.get('tab') || (window.location.hash.includes('bananax') ? 'bananax' : 'nblm');
+            
+            if (tabParam === 'bananax') {
+                switchTab('bananax');
+            } else {
+                switchTab('nblm');
+            }
+
             loadStylesData();
         }
 
@@ -345,6 +453,78 @@
                 input.type = 'password';
                 icon.classList.remove('fa-eye-slash');
                 icon.classList.add('fa-eye');
+            }
+        }
+
+        // ================== 分頁切換系統 (Tabs) ==================
+        function switchTab(tabId) {
+            activeTab = tabId;
+            const btnNblm = document.getElementById('tab-btn-nblm');
+            const btnBananax = document.getElementById('tab-btn-bananax');
+            const contentNblm = document.getElementById('tab-content-nblm');
+            const contentBananax = document.getElementById('tab-content-bananax');
+
+            if (tabId === 'bananax') {
+                // Button Styles
+                btnBananax.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-sm";
+                btnNblm.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+
+                // Content Views
+                contentNblm.classList.add('hidden');
+                contentBananax.classList.remove('hidden');
+
+                // Lazy load iframe if empty
+                const frame = document.getElementById('bananax-frame');
+                if (!frame.src || frame.src === 'about:blank' || !frame.src.includes('bananaX')) {
+                    document.getElementById('bananax-loader').classList.remove('hidden');
+                    frame.src = BANANAX_URL;
+                }
+
+                // Update URL query state quietly
+                const url = new URL(window.location);
+                url.searchParams.set('tab', 'bananax');
+                window.history.replaceState({}, '', url);
+            } else {
+                // Button Styles
+                btnNblm.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm";
+                btnBananax.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+
+                // Content Views
+                contentBananax.classList.add('hidden');
+                contentNblm.classList.remove('hidden');
+
+                // Update URL query state quietly
+                const url = new URL(window.location);
+                url.searchParams.set('tab', 'nblm');
+                window.history.replaceState({}, '', url);
+            }
+        }
+
+        function onBananaXLoaded() {
+            const loader = document.getElementById('bananax-loader');
+            if (loader) {
+                loader.classList.add('opacity-0');
+                setTimeout(() => loader.classList.add('hidden'), 300);
+            }
+        }
+
+        function reloadBananaXFrame() {
+            const frame = document.getElementById('bananax-frame');
+            const loader = document.getElementById('bananax-loader');
+            loader.classList.remove('hidden', 'opacity-0');
+            frame.src = BANANAX_URL + '&_t=' + Date.now();
+        }
+
+        function toggleBananaXFullscreen() {
+            const wrapper = document.getElementById('bananax-wrapper');
+            const btn = document.getElementById('bananax-fs-btn');
+            const isFull = wrapper.classList.toggle('bananax-fullscreen');
+            if (isFull) {
+                btn.innerHTML = `<i class="fa-solid fa-compress text-xs"></i><span class="hidden sm:inline">離開全螢幕</span>`;
+                wrapper.querySelector('iframe').classList.replace('h-[76vh]', 'h-full');
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-expand text-xs"></i><span class="hidden sm:inline">全螢幕</span>`;
+                wrapper.querySelector('iframe').classList.replace('h-full', 'h-[76vh]');
             }
         }
 
