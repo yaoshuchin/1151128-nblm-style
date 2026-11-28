@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotebookLM 資訊圖表風格一覽表</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts 繁中與英文精緻字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PapaParse 解析 CSV -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- ================== 安全門禁系統 (SHA-256 加密驗證，無明文密碼) ================== -->
+    <div id="security-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md transition-opacity duration-300">
+        <div class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-8 shadow-2xl text-center transform transition-all duration-300">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-tr from-indigo-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+                <i class="fa-solid fa-shield-halved text-2xl"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2">安全存取驗證</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">本系統受安全門禁防護，請輸入存取金鑰以載入 NotebookLM 資訊圖表風格庫。</p>
+            
+            <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <input type="password" id="auth-password" autocomplete="current-password" required placeholder="請輸入存取密碼..." 
+                           class="w-full pl-10 pr-10 py-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                    <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+                        <i id="eye-icon" class="fa-solid fa-eye text-sm"></i>
+                    </button>
+                </div>
+                
+                <div id="auth-error" class="hidden text-xs text-rose-500 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 py-2 px-3 rounded-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>密碼驗證失敗，請重新確認後輸入</span>
+                </div>
+
+                <button type="submit" id="auth-submit-btn" 
+                        class="w-full py-3 px-4 bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-lock-open text-sm"></i>
+                    <span>驗證並進入</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================== 主應用程式區域 ================== -->
+    <div id="main-app" class="flex-grow flex flex-col opacity-0 pointer-events-none transition-opacity duration-300">
+        
+        <!-- Header Navigation (極簡大氣，配備深淺色切換，全圓角設計) -->
+        <header class="bg-white/95 dark:bg-slate-900/95 border-b border-slate-100 dark:border-slate-800 sticky top-0 z-40 shadow-sm backdrop-blur-sm transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-gradient-to-tr from-indigo-500 to-indigo-600 text-white p-2.5 rounded-xl shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                            NotebookLM 資訊圖表風格一覽表
+                        </h1>
+                        <p class="text-xs text-slate-400 dark:text-slate-500">風格範例視覺展示面板</p>
+                    </div>
+                </div>
+                
+                <!-- Controls: Lock, Theme Toggle & Status -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button onclick="lockSession()" class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all border border-slate-200 dark:border-slate-700" title="安全鎖定">
+                        <i class="fa-solid fa-lock text-sm"></i>
+                    </button>
+                    <button onclick="toggleTheme()" id="theme-btn" class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition-all border border-slate-200 dark:border-slate-700" title="切換深淺配色">
+                        <i class="fa-solid fa-sun text-lg block dark:hidden"></i>
+                        <i class="fa-solid fa-moon text-lg hidden dark:block"></i>
+                    </button>
+                    <span id="load-status" class="text-xs text-slate-400 dark:text-slate-500 font-medium bg-slate-50 dark:bg-slate-950 px-3 py-1.5 rounded-full border border-slate-100 dark:border-slate-800 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-slate-300 animate-pulse"></span>
+                        讀取中...
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+            
+            <!-- Loading Indicator -->
+            <div id="loader" class="flex flex-col items-center justify-center py-32">
+                <div class="relative w-14 h-14">
+                    <div class="absolute inset-0 rounded-full border-4 border-slate-100 dark:border-slate-800 border-t-indigo-500 animate-spin"></div>
+                </div>
+                <h3 class="mt-4 font-bold text-slate-700 dark:text-slate-300">正在獲取風格資訊...</h3>
+            </div>
+
+            <!-- Pure Showcase Cards Container -->
+            <div id="styles-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Cards will be dynamically inserted here -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 py-6 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center text-xs text-slate-400 dark:text-slate-500">
+                <div>
+                    <span class="font-bold text-slate-500 dark:text-slate-400">NotebookLM Style Board</span>
+                </div>
+                <div class="font-medium text-slate-500 dark:text-slate-400">
+                    &copy; 2026 茶米老師教室
+                </div>
+            </div>
+        </footer>
+
+        <!-- Style Detail Modal -->
+        <div id="detail-modal" onclick="closeModalOnOuterClick(event)" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm transition-all duration-300">
+            <div class="relative bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform transition-all duration-300 scale-95 opacity-0" id="modal-content" onclick="event.stopPropagation()">
+                
+                <!-- Floating Circular Close Button -->
+                <button onclick="closeModal()" class="absolute top-3 right-3 z-50 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 p-2.5 border border-slate-200 dark:border-slate-700 transition-all focus:outline-none rounded-full shadow-sm" title="關閉視窗">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <!-- Responsive Grid Box -->
+                <div class="grid grid-cols-1 md:grid-cols-12">
+                    
+                    <!-- Left: Big Example Image (佔比 7/12，以 object-contain 完整呈現，點擊開啟新視窗大圖) -->
+                    <div onclick="openOriginalImage()" class="md:col-span-7 bg-slate-100 dark:bg-slate-950 flex items-center justify-center h-72 md:h-[450px] border-b md:border-b-0 md:border-r border-slate-100 dark:border-slate-800 p-4 relative group/img cursor-zoom-in" title="點擊檢視原尺寸大圖">
+                        <img id="modal-image" src="" alt="" class="max-w-full max-h-full object-contain rounded-lg transition-transform duration-300 group-hover/img:scale-[1.015]" />
+                        <!-- Hover hint overlay -->
+                        <div class="absolute inset-0 bg-black/30 dark:bg-black/40 opacity-0 group-hover/img:opacity-100 flex items-center justify-center transition-opacity duration-200">
+                            <span class="text-white text-xs bg-slate-900/80 px-4 py-2 rounded-full flex items-center gap-1.5 font-semibold backdrop-blur-sm shadow-md">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊在新分頁開啟完整大圖
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Content details (佔比 5/12，緊湊版面，無頁尾) -->
+                    <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center space-y-5">
+                        
+                        <!-- Icon & Title Horizontal Compact Alignment -->
+                        <div class="flex items-center gap-4 pr-10">
+                            <div id="modal-icon-container" class="w-16 h-16 flex-shrink-0">
+                                <!-- Rounded icon is injected here dynamically -->
+                            </div>
+                            <div>
+                                <h3 id="modal-title" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-tight">風格名稱</h3>
+                                <p class="text-[10px] text-indigo-500 dark:text-indigo-400 font-bold uppercase tracking-wider mt-1">NotebookLM 完美樣式</p>
+                            </div>
+                        </div>
+
+                        <!-- Style Explanation -->
+                        <div class="space-y-2">
+                            <h4 class="text-xs font-bold text-slate-400 dark:text-slate-500 tracking-wider uppercase">風格詳細說明</h4>
+                            <p id="modal-description" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-h-56 overflow-y-auto pr-1 bg-slate-50 dark:bg-slate-950/50 p-4 rounded-xl border border-slate-100 dark:border-slate-850">
+                                <!-- Detailed text -->
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================== JAVASCRIPT LOGIC ================== -->
+    <script>
+        // SHA-256 安全金鑰雜湊 (不含任何明文資訊)
+        const AUTH_SEC_HASH = "5cae49b1fea5b5b969cdc931b8338968940c92309aa2339360cdd5c77be4a4ff";
+        const AUTH_STORAGE_KEY = "nblm_style_auth_session";
+
+        // Google Sheet CSV URL
+        const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTvcTvEbZ6AvmjbGebNK1OJU9n_o86CNJSOkp9vZvPwuaVCFLTnY4l4ormC3TSfiI69Tf_bkE7VcSzB/pub?gid=88116063&single=true&output=csv';
+
+        // Online/Offline Fallback data (10 Premium Preloaded styles)
+        const BACKUP_STYLES = [
+            {
+                name: "可愛 (Kawaii)",
+                icon: "./images/icons/kawaii.jpeg",
+                image: "./images/001.png",
+                description: "使用圓潤的線條、明亮活潑的色彩以及帶有童趣的插畫元件（如畫面中的可愛火箭），營造親切療癒的氛圍。"
+            },
+            {
+                name: "黏土 (Clay)",
+                icon: "./images/icons/claymation.jpeg",
+                image: "./images/002.png",
+                description: "模擬黏土動畫（Claymation）的 3D 質感，元件帶有手作微瑕感與立體陰影，顯得生動且具備厚實感。"
+            },
+            {
+                name: "手繪筆記 (Sketch Note)",
+                icon: "./images/icons/sketchnote.jpeg",
+                image: "./images/003.png",
+                description: "採用黑白線稿、鉛筆或鋼筆素描的風格，類似在筆記本上的隨手塗鴉與手寫紀錄，強調自然與隨性。"
+            },
+            {
+                name: "動漫風 (Anime)",
+                icon: "./images/icons/anime.jpeg",
+                image: "./images/004.png",
+                description: "融入日本動漫的線條特色、高飽和度的色彩與日系光影處理，呈現充滿活力與故事感的視覺。"
+            },
+            {
+                name: "社論風格 (Editorial)",
+                icon: "./images/icons/editorial.jpeg",
+                image: "./images/005.png",
+                description: "類似主流報章雜誌或新聞媒體的插圖，通常色調較沉穩、線條洗鍊，具有高度的當代藝術感與知性美。"
+            },
+            {
+                name: "教學 (Instructional)",
+                icon: "./images/icons/storyboard.jpeg",
+                image: "./images/006.png",
+                description: "著重於清晰度與易讀性，通常使用中性配色與直觀的圖示，方便讀者快速吸收步驟或知識。"
+            },
+            {
+                name: "便當盒排版 (Bento Grid)",
+                icon: "./images/icons/bentogrid.jpeg",
+                image: "./images/007.png",
+                description: "靈感來自日式便當的格子分類（或網頁常見的磚牆排版），將不同資訊整理在一個個邊角圓潤的方塊矩陣中，極其井然有序。"
+            },
+            {
+                name: "積木 (Bricks)",
+                icon: "./images/icons/bricks.jpeg",
+                image: "./images/008.png",
+                description: "元件帶有方塊、像素或類似樂高積木拼湊的幾何感，充滿數位復古或拼接的趣味。"
+            },
+            {
+                name: "科學 (Scientific)",
+                icon: "./images/icons/scientific.jpeg",
+                image: "./images/009.png",
+                description: "強調精準的線條、數據感與結構圖表的呈現，通常搭配冷色調，適合展示專業研究或技術流程。"
+            },
+            {
+                name: "專業 (Professional)",
+                icon: "./images/icons/professional.jpeg",
+                image: "./images/010.png",
+                description: "採用企業商務風格，配色多為藏青、灰、白等沉穩色系，排版乾淨俐落，適合商業報告與高階簡報。"
+            }
+        ];
+
+        let stylesData = [];
+
+        // SHA-256 原生雜湊函式
+        async function sha256(str) {
+            const buffer = new TextEncoder().encode(str);
+            const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        // 門禁密碼驗證處理
+        async function handleAuth(e) {
+            e.preventDefault();
+            const input = document.getElementById('auth-password');
+            const errorBox = document.getElementById('auth-error');
+            const formBox = document.querySelector('#security-gate > div');
+            const password = input.value.trim();
+
+            if (!password) return;
+
+            const hashed = await sha256(password);
+            if (hashed === AUTH_SEC_HASH) {
+                sessionStorage.setItem(AUTH_STORAGE_KEY, hashed);
+                unlockApp();
+            } else {
+                errorBox.classList.remove('hidden');
+                formBox.classList.remove('animate-shake');
+                void formBox.offsetWidth; // 觸發重繪
+                formBox.classList.add('animate-shake');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        // 解鎖主應用程式
+        function unlockApp() {
+            const gate = document.getElementById('security-gate');
+            const app = document.getElementById('main-app');
+            gate.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                gate.style.display = 'none';
+            }, 300);
+            app.classList.remove('opacity-0', 'pointer-events-none');
+            app.classList.add('opacity-100');
+            loadStylesData();
+        }
+
+        // 安全鎖定
+        function lockSession() {
+            sessionStorage.removeItem(AUTH_STORAGE_KEY);
+            const gate = document.getElementById('security-gate');
+            const app = document.getElementById('main-app');
+            gate.style.display = 'flex';
+            void gate.offsetWidth;
+            gate.classList.remove('opacity-0', 'pointer-events-none');
+            app.classList.add('opacity-0', 'pointer-events-none');
+            app.classList.remove('opacity-100');
+            const input = document.getElementById('auth-password');
+            input.value = '';
+            document.getElementById('auth-error').classList.add('hidden');
+            setTimeout(() => input.focus(), 100);
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('auth-password');
+            const icon = document.getElementById('eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Window load initialization
+        window.onload = function() {
+            // Apply default Dark Mode correctly
+            if (!document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.add('dark');
+            }
+
+            // 檢查 Session 是否已驗證
+            const savedHash = sessionStorage.getItem(AUTH_STORAGE_KEY);
+            if (savedHash === AUTH_SEC_HASH) {
+                unlockApp();
+            } else {
+                document.getElementById('auth-password').focus();
+            }
+        };
+
+        // Theme switching handler
+        function toggleTheme() {
+            const doc = document.documentElement;
+            if (doc.classList.contains('dark')) {
+                doc.classList.remove('dark');
+            } else {
+                doc.classList.add('dark');
+            }
+        }
+
+        // Dynamic Loading & Parse routing
+        async function loadStylesData() {
+            updateStatus('正在連線...', 'bg-indigo-400');
+            try {
+                const response = await fetch(CSV_URL);
+                if (!response.ok) throw new Error('Direct fetch failed');
+                const csvText = await response.text();
+                parseCsv(csvText, '雲端即時連線');
+            } catch (error) {
+                console.warn("Direct CSV fetch failed, trying local JSON...", error);
+                try {
+                    const jsonRes = await fetch('./styles.json');
+                    if (!jsonRes.ok) throw new Error('Local JSON failed');
+                    const jsonData = await jsonRes.json();
+                    stylesData = jsonData;
+                    updateStatus('本地資料集', 'bg-emerald-500');
+                    renderShowcase();
+                } catch (localError) {
+                    console.warn("Local JSON failed, trying proxy...", localError);
+                    try {
+                        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(CSV_URL)}`;
+                        const proxyResponse = await fetch(proxyUrl);
+                        if (!proxyResponse.ok) throw new Error('Proxy failed');
+                        const csvText = await proxyResponse.text();
+                        parseCsv(csvText, '代理連線');
+                    } catch (proxyError) {
+                        console.error("All fetch attempts failed. Loading offline backup dataset.", proxyError);
+                        useOfflineFallback();
+                    }
+                }
+            }
+        }
+
+        // CSV Parsing Engine
+        function parseCsv(csvText, statusMsg) {
+            Papa.parse(csvText, {
+                header: true,
+                skipEmptyLines: true,
+                complete: function(results) {
+                    if (results.data && results.data.length > 0) {
+                        const mappedData = mapHeaders(results.data);
+                        if (mappedData.length > 0) {
+                            stylesData = mappedData;
+                            updateStatus(statusMsg, 'bg-emerald-500');
+                            renderShowcase();
+                        } else {
+                            useOfflineFallback();
+                        }
+                    } else {
+                        useOfflineFallback();
+                    }
+                },
+                error: function() {
+                    useOfflineFallback();
+                }
+            });
+        }
+
+        // Anti-collision header mapping logic to cleanly separate Main Example Image and Style Icon
+        function mapHeaders(rawRows) {
+            const firstRow = rawRows[0];
+            const keys = Object.keys(firstRow);
+            
+            const findExact = (candidates) => {
+                return keys.find(k => candidates.map(c => c.toLowerCase()).includes(k.toLowerCase().trim())) || '';
+            };
+
+            // Locate headers
+            let nameCol = findExact(['風格名稱', '名稱', '風格', 'title', 'name', 'style']);
+            let enCol = findExact(['英文名稱', '英文', 'en', 'english']);
+            let iconCol = findExact(['風格圖示圖片網址', '圖示圖片網址', '圖示網址', '圖示', 'icon', 'logo', '小圖', '風格圖示']);
+            let imageCol = findExact(['範例圖片網址', '範例網址', '範例圖片', 'image', 'photo', 'picture', 'pic']);
+            let descCol = findExact(['視覺風格說明', '風格說明', '說明', '描述', 'description', 'desc', 'detail', '介紹']);
+
+            if (!nameCol) {
+                nameCol = keys.find(k => k.includes('名稱') || k.includes('風格') || k.toLowerCase().includes('name')) || '';
+            }
+            if (!iconCol) {
+                iconCol = keys.find(k => k.includes('圖示') || k.toLowerCase().includes('icon') || k.toLowerCase().includes('logo') || k.includes('小圖')) || '';
+            }
+            if (!imageCol) {
+                imageCol = keys.find(k => {
+                    const lowerK = k.toLowerCase().trim();
+                    const hasImageTerm = lowerK.includes('範例') || lowerK.includes('圖片') || lowerK.includes('圖') || lowerK.includes('網址') || lowerK.includes('image') || lowerK.includes('photo') || lowerK.includes('pic');
+                    const hasIconTerm = lowerK.includes('圖示') || lowerK.includes('icon') || lowerK.includes('logo') || lowerK.includes('小圖');
+                    return hasImageTerm && !hasIconTerm && k !== nameCol;
+                }) || '';
+            }
+            if (!descCol) {
+                descCol = keys.find(k => k.includes('說明') || k.includes('描述') || k.toLowerCase().includes('desc') || k.toLowerCase().includes('detail')) || '';
+            }
+
+            if (!imageCol || imageCol === iconCol) {
+                imageCol = keys.find(k => k !== iconCol && k !== nameCol && (k.includes('圖') || k.includes('網址') || k.toLowerCase().includes('image'))) || '';
+            }
+
+            return rawRows.map((row, idx) => {
+                const zh = row[nameCol] ? row[nameCol].trim() : `風格 ${idx + 1}`;
+                const en = enCol && row[enCol] ? row[enCol].trim() : '';
+                const fullName = en ? `${zh} (${en})` : zh;
+                const num = String(idx + 1).padStart(3, '0');
+                
+                // 本地優先映射路徑，確保離線與備份皆順暢
+                const rawImg = row[imageCol] ? row[imageCol].trim() : '';
+                const finalImg = rawImg || `./images/${num}.png`;
+
+                return {
+                    id: idx,
+                    name: fullName,
+                    zh_name: zh,
+                    en_name: en,
+                    icon: row[iconCol] ? row[iconCol].trim() : `./images/icons/${en.toLowerCase().replace(/\s+/g, '')}.jpeg`,
+                    image: finalImg,
+                    localImage: `./images/${num}.png`,
+                    description: row[descCol] ? row[descCol].trim() : '目前尚無此風格之細節說明。'
+                };
+            });
+        }
+
+        // Apply fallback database
+        function useOfflineFallback() {
+            stylesData = BACKUP_STYLES.map((item, idx) => ({ id: idx, ...item }));
+            updateStatus('備用展示集', 'bg-amber-500');
+            renderShowcase();
+        }
+
+        // Rendering engine (採用 4:6 黃金比例與圓角風格配置)
+        function renderShowcase() {
+            const container = document.getElementById('styles-container');
+            const loader = document.getElementById('loader');
+
+            container.innerHTML = stylesData.map(style => {
+                return `
+                    <div onclick="openModal(${style.id})" 
+                         class="cursor-pointer border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl hover:translate-y-[-4px] hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 flex flex-col group">
+                        
+                        <!-- Main Image (主圖呈現：範例圖片網址) -->
+                        <div class="relative w-full h-48 overflow-hidden bg-slate-50 dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 flex-shrink-0">
+                            ${renderCardImage(style.image, style.name, style.localImage)}
+                            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-[0.03] transition-all duration-300"></div>
+                        </div>
+
+                        <!-- Card Bottom: Ratio 4:6 (Icon left 4/10, Info right 6/10 - 圓角配置) -->
+                        <div class="p-5 flex-1 grid grid-cols-10 gap-4 items-start">
+                            
+                            <!-- Left: Style Icon (4/10 ratio width, 帶圓角) -->
+                            <div class="col-span-4 w-full flex justify-center items-center">
+                                ${renderLargeIcon(style.icon, style.name)}
+                            </div>
+                            
+                            <!-- Right: Name & Description (6/10 ratio width) -->
+                            <div class="col-span-6 min-w-0 flex flex-col justify-center">
+                                <h3 class="font-extrabold text-slate-800 dark:text-white text-sm sm:text-base mb-1 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors truncate">
+                                    ${style.name}
+                                </h3>
+                                <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-3 leading-relaxed">
+                                    ${style.description}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            loader.classList.add('hidden');
+            container.classList.remove('hidden');
+        }
+
+        // Renders primary example photo for card main area (支援本地 fallback)
+        function renderCardImage(imgUrl, name, localBackup) {
+            const fallbackSrc = localBackup || '';
+            if (!imgUrl || !imgUrl.trim()) {
+                return `
+                    <div class="w-full h-full bg-slate-100 dark:bg-slate-900 flex flex-col items-center justify-center p-4 text-center">
+                        <svg class="w-8 h-8 text-slate-300 dark:text-slate-700 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span class="text-[10px] text-slate-400 dark:text-slate-500 font-bold">尚無範例圖片</span>
+                    </div>
+                `;
+            }
+
+            return `
+                <img src="${imgUrl.trim()}" alt="${name}" 
+                     onerror="if('${fallbackSrc}' && this.src !== '${fallbackSrc}'){this.src='${fallbackSrc}'}else{this.parentElement.innerHTML=renderCardImage('', '${name}')}"
+                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+                     loading="lazy" />
+            `;
+        }
+
+        // Renders extremely prominent large icons (帶圓角，4:6 grid balance)
+        function renderLargeIcon(iconVal, name) {
+            const baseClass = "w-full aspect-square rounded-xl flex items-center justify-center shadow-md border-2 select-none font-bold transition-transform group-hover:scale-105 duration-300 overflow-hidden";
+            
+            if (!iconVal) {
+                return `<div class="${baseClass} bg-gradient-to-tr from-indigo-500 to-indigo-600 text-white border-white dark:border-slate-800 text-2xl">
+                    ${name ? name.charAt(0) : '🎨'}
+                </div>`;
+            }
+
+            const isImgUrl = iconVal.trim().match(/^(\.\/|https?:\/\/|\/images)/i);
+            if (isImgUrl) {
+                return `<img src="${iconVal.trim()}" alt="" onerror="this.outerHTML=renderLargeIcon('', '${name}')" class="${baseClass} border-white dark:border-slate-800 object-cover bg-white" />`;
+            }
+
+            const isEmoji = /\p{Emoji}/u.test(iconVal);
+            if (isEmoji) {
+                return `<div class="${baseClass} bg-slate-50 dark:bg-slate-850 border-slate-100 dark:border-slate-800 text-3xl">
+                    ${iconVal.trim()}
+                </div>`;
+            }
+
+            return `<div class="${baseClass} bg-gradient-to-tr from-indigo-500 to-indigo-600 text-white border-white dark:border-slate-800 text-lg">
+                ${iconVal.slice(0, 2)}
+            </div>`;
+        }
+
+        // Modal controllers (支援 object-contain 完整大圖呈現)
+        function openModal(id) {
+            const style = stylesData.find(s => Number(s.id) === Number(id));
+            if (!style) return;
+
+            // Modal Title & Icon Injection
+            document.getElementById('modal-title').innerText = style.name;
+            document.getElementById('modal-icon-container').innerHTML = renderLargeIcon(style.icon, style.name);
+
+            // Large main example image (完整顯示 object-contain)
+            const modalImage = document.getElementById('modal-image');
+            modalImage.src = style.image || style.localImage || '';
+            modalImage.onerror = function() {
+                if (style.localImage && this.src !== style.localImage) {
+                    this.src = style.localImage;
+                } else {
+                    this.src = 'https://placehold.co/600x400/1e293b/475569?text=Image+Unavailable';
+                }
+            };
+
+            // Description text
+            document.getElementById('modal-description').innerText = style.description;
+
+            // Show modal with clean zoom
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+
+        // Opens the current active modal image in a new tab for perfect zoom
+        function openOriginalImage() {
+            const imgElement = document.getElementById('modal-image');
+            if (imgElement && imgElement.src && !imgElement.src.includes('placehold.co')) {
+                window.open(imgElement.src, '_blank');
+            }
+        }
+
+        // Close modal implementation
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content');
+
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+
+        // Dismiss modal when clicking on the outer backdrop
+        function closeModalOnOuterClick(event) {
+            if (event.target === document.getElementById('detail-modal')) {
+                closeModal();
+            }
+        }
+
+        function updateStatus(text, bgClass) {
+            const badge = document.getElementById('load-status');
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full ${bgClass} animate-pulse"></span> ${text}`;
+        }
+    </script>
+</body>
+</html>

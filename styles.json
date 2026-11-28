@@ -1,0 +1,112 @@
+[
+  {
+    "id": 0,
+    "name": "可愛 (Kawaii)",
+    "zh_name": "可愛",
+    "en_name": "Kawaii",
+    "description": "使用圓潤的線條、明亮活潑的色彩以及帶有童趣的插畫元件（如畫面中的可愛火箭），營造親切療癒的氛圍。",
+    "icon": "./images/icons/kawaii.jpeg",
+    "remote_icon": "https://notebooklm.google.com/_/static/infographic/kawaii.jpeg",
+    "image": "./images/001.png",
+    "remote_image": "https://nblmstyle.netlify.app/images/001.png"
+  },
+  {
+    "id": 1,
+    "name": "黏土 (Clay)",
+    "zh_name": "黏土",
+    "en_name": "Clay",
+    "description": "模擬黏土動畫（Claymation）的 3D 質感，元件帶有手作微瑕感與立體陰影，顯得生動且具備厚實感。",
+    "icon": "./images/icons/claymation.jpeg",
+    "remote_icon": "https://notebooklm.google.com/_/static/infographic/claymation.jpeg",
+    "image": "./images/002.png",
+    "remote_image": "https://nblmstyle.netlify.app/images/002.png"
+  },
+  {
+    "id": 2,
+    "name": "手繪筆記 (Sketch Note)",
+    "zh_name": "手繪筆記",
+    "en_name": "Sketch Note",
+    "description": "採用黑白線稿、鉛筆或鋼筆素描的風格，類似在筆記本上的隨手塗鴉與手寫紀錄，強調自然與隨性。",
+    "icon": "./images/icons/sketchnote.jpeg",
+    "remote_icon": "https://notebooklm.google.com/_/static/infographic/sketchnote.jpeg",
+    "image": "./images/003.png",
+    "remote_image": "https://nblmstyle.netlify.app/images/003.png"
+  },
+  {
+    "id": 3,
+    "name": "動漫風 (Anime)",
+    "zh_name": "動漫風",
+    "en_name": "Anime",
+    "description": "融入日本動漫的線條特色、高飽和度的色彩與日系光影處理，呈現充滿活力與故事感的視覺。",
+    "icon": "./images/icons/anime.jpeg",
+    "remote_icon": "https://notebooklm.google.com/_/static/infographic/anime.jpeg",
+    "image": "./images/004.png",
+    "remote_image": "https://nblmstyle.netlify.app/images/004.png"
+  },
+  {
+    "id": 4,
+    "name": "社論風格 (Editorial)",
+    "zh_name": "社論風格",
+    "en_name": "Editorial",
+    "description": "類似主流報章雜誌或新聞媒體的插圖，通常色調較沉穩、線條洗鍊，具有高度的當代藝術感與知性美。",
+    "icon": "./images/icons/editorial.jpeg",
+    "remote_icon": "https://notebooklm.google.com/_/static/infographic/editorial.jpeg",
+    "image": "./images/005.png",
+    "remote_image": "https://nblmstyle.netlify.app/images/005.png"
+  },
+  {
+    "id": 5,
+    "name": "教學 (Instructional)",
+    "zh_name": "教學",
+    "en_name": "Instructional",
+    "description": "著重於清晰度與易讀性，通常使用中性配色與直觀的圖示，方便讀者快速吸收步驟或知識。",
+    "icon": "./images/icons/storyboard.jpeg",
+    "remote_icon": "https://notebooklm.google.com/_/static/infographic/storyboard.jpeg",
+    "image": "./images/006.png",
+    "remote_image": "https://nblmstyle.netlify.app/images/006.png"
+  },
+  {
+    "id": 6,
+    "name": "便當盒排版 (Bento Grid)",
+    "zh_name": "便當盒排版",
+    "en_name": "Bento Grid",
+    "description": "靈感來自日式便當的格子分類（或網頁常見的磚牆排版），將不同資訊整理在一個個邊角圓潤的方塊矩陣中，極其井然有序。",
+    "icon": "./images/icons/bentogrid.jpeg",
+    "remote_icon": "https://notebooklm.google.com/_/static/infographic/bentogrid.jpeg",
+    "image": "./images/007.png",
+    "remote_image": "https://nblmstyle.netlify.app/images/007.png"
+  },
+  {
+    "id": 7,
+    "name": "積木 (Bricks)",
+    "zh_name": "積木",
+    "en_name": "Bricks",
+    "description": "元件帶有方塊、像素或類似樂高積木拼湊的幾何感，充滿數位復古或拼接的趣味。",
+    "icon": "./images/icons/bricks.jpeg",
+    "remote_icon": "https://notebooklm.google.com/_/static/infographic/bricks.jpeg",
+    "image": "./images/008.png",
+    "remote_image": "https://nblmstyle.netlify.app/images/008.png"
+  },
+  {
+    "id": 8,
+    "name": "科學 (Scientific)",
+    "zh_name": "科學",
+    "en_name": "Scientific",
+    "description": "強調精準的線條、數據感與結構圖表的呈現，通常搭配冷色調，適合展示專業研究或技術流程。",
+    "icon": "./images/icons/scientific.jpeg",
+    "remote_icon": "https://notebooklm.google.com/_/static/infographic/scientific.jpeg",
+    "image": "./images/009.png",
+    "remote_image": "https://nblmstyle.netlify.app/images/009.png"
+  },
+  {
+    "id": 9,
+    "name": "專業 (Professional)",
+    "zh_name": "專業",
+    "en_name": "Professional",
+    "description": "採用企業商務風格，配色多為藏青、灰、白等沉穩色系，排版乾淨俐落，適合商業報告與高階簡報。",
+    "icon": "./images/icons/professional.jpeg",
+    "remote_icon": "https://notebooklm.google.com/_/static/infographic/professional.jpeg",
+    "image": "./images/010.png",
+    "remote_image": "https://nblmstyle.netlify.app/images/010.png"
+  }
+]
