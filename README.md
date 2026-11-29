@@ -5,7 +5,7 @@
 ## 🌟 七大多元核心分頁
 
 1. **🎨 NotebookLM 風格**：收錄可愛風 (Kawaii)、黏土風 (Clay)、手繪筆記 (Sketch Note)、動漫風 (Anime)、社論風格 (Editorial)、教學 (Instructional)、便當盒排版 (Bento Grid)、積木 (Bricks)、科學 (Scientific) 與專業商務 (Professional)。支援雙欄原圖彈窗、黃金比例 4:6 卡片與深淺配色切換。
-2. **🎬 研習影片 (1151128AIGC)**：完整嵌入 YouTube Live 直播錄影（曾慶良老師／阿亮校長全程實況），支援劇院全螢幕、一鍵刷新與 YouTube 原始頁面開啟。
+2. **🎬 研習影片 (1151128AIGC)**：完整嵌入 YouTube Live 直播錄影（茶米老師全程實況），支援劇院全螢幕、一鍵刷新與 YouTube 原始頁面開啟。
 3. **⚡ NB工具 (NotebookLM 專屬擴充與神器)**：
    - **Chrome 專屬擴充外掛**：NotebookLM 萬能工具箱、NotebookLM 網頁匯入器、Kortex (LLM對話同步/筆記本管理)、擴展管理器 (Extension Manager)
    - **簡報去浮水印與編輯**：DeckCleaner (去除浮水印 EN)、SlideDeckCleaner (繁中去除浮水印 TW)、DeckEdit (線上簡報編輯)
