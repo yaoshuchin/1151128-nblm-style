@@ -140,6 +140,12 @@
                         <i class="fa-solid fa-shapes text-indigo-500"></i>
                         <span>NotebookLM 風格</span>
                     </button>
+                    <button onclick="switchTab('video')" id="tab-btn-video" 
+                            class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                        <i class="fa-solid fa-circle-play text-rose-500"></i>
+                        <span>研習影片</span>
+                        <span class="text-[10px] bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 px-1.5 py-0.2 rounded-full font-extrabold hidden lg:inline-block">直播實況</span>
+                    </button>
                     <button onclick="switchTab('nbtools')" id="tab-btn-nbtools" 
                             class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
                         <i class="fa-solid fa-bolt text-amber-500"></i>
@@ -205,6 +211,107 @@
                     <!-- Cards will be dynamically inserted here -->
                 </div>
             </div>
+
+            <!-- ================= TAB: 研習影片 (1151128AIGC 直播實況) ================= -->
+            <div id="tab-content-video" class="hidden flex flex-col space-y-4 transition-opacity duration-300">
+                
+                <!-- Video Control Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:px-5 shadow-sm">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-500 flex items-center justify-center font-bold text-lg">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">1151128AIGC 研習直播實況全程記錄</h3>
+                                <span class="bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-rose-200 dark:border-rose-800/60 flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+                                    YouTube Live
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 dark:text-slate-500">曾慶良老師（阿亮校長）· NotebookLM 資訊圖表與視覺動線實戰全程錄影</p>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="reloadFrame('video')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors flex items-center gap-1.5" title="重新載入影片">
+                            <i class="fa-solid fa-rotate-right text-xs"></i>
+                            <span class="hidden sm:inline">重新整理</span>
+                        </button>
+                        <button onclick="toggleFullscreen('video-wrapper', 'video-fs-btn')" id="video-fs-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors flex items-center gap-1.5" title="全螢幕劇院模式">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                            <span class="hidden sm:inline">劇院全螢幕</span>
+                        </button>
+                        <a href="https://youtube.com/live/Stsughm-VkU" target="_blank" rel="noopener noreferrer" 
+                           class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5" title="在 YouTube 開啟原始頁面">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                            <span>在 YouTube 開啟</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Video Player Container -->
+                <div id="video-wrapper" class="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-black shadow-2xl">
+                    <div id="video-loader" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-950/95 transition-opacity duration-300">
+                        <div class="relative w-12 h-12">
+                            <div class="absolute inset-0 rounded-full border-4 border-slate-800 border-t-rose-500 animate-spin"></div>
+                        </div>
+                        <h4 class="mt-3 font-bold text-xs sm:text-sm text-slate-300">正在連線載入研習影片播放器...</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">YouTube Live: Stsughm-VkU</p>
+                    </div>
+
+                    <div class="relative w-full aspect-video min-h-[460px] sm:min-h-[560px] md:min-h-[640px]">
+                        <iframe id="video-frame" 
+                                src="" 
+                                onload="onFrameLoaded('video-loader')"
+                                class="w-full h-full border-0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen
+                                loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Video Details & Lecture Notes -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-2 text-rose-500 font-bold text-xs">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            <span>研習講師與講堂資訊</span>
+                        </div>
+                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white mb-1">曾慶良老師（阿亮校長）</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            頻道：yao (@harpyao) · 1151128 專案研習直播實況記錄，深入淺出示範 AIGC 核心工具與 NotebookLM 實戰。
+                        </p>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-2 text-indigo-500 font-bold text-xs">
+                            <i class="fa-solid fa-shapes"></i>
+                            <span>核心教學要點</span>
+                        </div>
+                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white mb-1">資訊圖表與視覺動線</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            解構 10 大視覺風格、F/S/Z 動線引導、4 步結構化拆解以及 Canva 拆圖層工作流整合。
+                        </p>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-2 text-emerald-500 font-bold text-xs">
+                            <i class="fa-solid fa-toolbox"></i>
+                            <span>外掛工具與實作串接</span>
+                        </div>
+                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white mb-1">全方位工作流實踐</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            整合 NotebookLM 萬能工具箱、Kortex 對話同步、簡報去除浮水印與 Gemini 個人 IP 技能應用。
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
 
             <!-- ================= TAB 2: NB工具 (NotebookLM 專屬擴充與周邊神器) ================= -->
             <div id="tab-content-nbtools" class="hidden flex flex-col space-y-6 transition-opacity duration-300">
@@ -1128,6 +1235,8 @@
                 <div class="flex flex-wrap items-center justify-center gap-2.5">
                     <span class="font-bold text-slate-500 dark:text-slate-400">NotebookLM Style Board</span>
                     <span class="text-slate-300 dark:text-slate-700">|</span>
+                    <span>研習影片</span>
+                    <span class="text-slate-300 dark:text-slate-700">|</span>
                     <span>NB工具</span>
                     <span class="text-slate-300 dark:text-slate-700">|</span>
                     <span>BananaX 300 Designs</span>
@@ -1323,7 +1432,7 @@
             const urlParams = new URLSearchParams(window.location.search);
             const tabParam = urlParams.get('tab') || window.location.hash.replace('#', '') || 'nblm';
             
-            if (['nblm', 'nbtools', 'bananax', 'aliang', 'ip', 'tools'].includes(tabParam)) {
+            if (['nblm', 'video', 'nbtools', 'bananax', 'aliang', 'ip', 'tools'].includes(tabParam)) {
                 switchTab(tabParam);
             } else {
                 switchTab('nblm');
@@ -1365,7 +1474,7 @@
         // ================== 六大分頁切換系統 (Tabs) ==================
         function switchTab(tabId) {
             activeTab = tabId;
-            const tabs = ['nblm', 'nbtools', 'bananax', 'aliang', 'ip', 'tools'];
+            const tabs = ['nblm', 'video', 'nbtools', 'bananax', 'aliang', 'ip', 'tools'];
 
             // Update tab button styles
             tabs.forEach(t => {
@@ -1375,6 +1484,7 @@
 
                 if (t === tabId) {
                     let activeColor = "text-indigo-600 dark:text-indigo-400";
+                    if (t === 'video') activeColor = "text-rose-600 dark:text-rose-400";
                     if (t === 'nbtools') activeColor = "text-amber-600 dark:text-amber-400";
                     if (t === 'bananax') activeColor = "text-amber-600 dark:text-amber-400";
                     if (t === 'aliang') activeColor = "text-emerald-600 dark:text-emerald-400";
@@ -1390,7 +1500,13 @@
             });
 
             // Lazy load iframes
-            if (tabId === 'bananax') {
+            if (tabId === 'video') {
+                const frame = document.getElementById('video-frame');
+                if (!frame.src || frame.src === 'about:blank' || !frame.src.includes('youtube')) {
+                    document.getElementById('video-loader').classList.remove('hidden', 'opacity-0');
+                    frame.src = "https://www.youtube.com/embed/Stsughm-VkU?rel=0&modestbranding=1";
+                }
+            } else if (tabId === 'bananax') {
                 const frame = document.getElementById('bananax-frame');
                 if (!frame.src || frame.src === 'about:blank' || !frame.src.includes('bananaX')) {
                     document.getElementById('bananax-loader').classList.remove('hidden', 'opacity-0');
@@ -1419,7 +1535,12 @@
         }
 
         function reloadFrame(type) {
-            if (type === 'bananax') {
+            if (type === 'video') {
+                const frame = document.getElementById('video-frame');
+                const loader = document.getElementById('video-loader');
+                loader.classList.remove('hidden', 'opacity-0');
+                frame.src = "https://www.youtube.com/embed/Stsughm-VkU?rel=0&modestbranding=1&_t=" + Date.now();
+            } else if (type === 'bananax') {
                 const frame = document.getElementById('bananax-frame');
                 const loader = document.getElementById('bananax-loader');
                 loader.classList.remove('hidden', 'opacity-0');
